@@ -60,22 +60,25 @@ function updateResidence() {
 }
 
 function updateMusicControls() {
+  const active=musicOn || (music && !music.paused);
   for (const control of document.querySelectorAll("[data-music]")) {
-    control.textContent=musicOn?"Выключить музыку":"Включить музыку";
-    control.setAttribute("aria-pressed",String(musicOn));
+    control.textContent=active?"Выключить музыку":"Включить музыку";
+    control.setAttribute("aria-pressed",String(!!active));
+    control.toggleAttribute("data-music-prompt",musicEnabled&&musicNeedsGesture&&!active);
   }
 }
 
 let musicEnabled=true;
+let musicNeedsGesture=false;
 let playAttempt=0;
 try { musicEnabled=localStorage.getItem("frost-music")!=="off"; } catch {}
 
 async function playMusic() {
-  if (!musicEnabled || document.hidden) return;
+  if (!musicEnabled || document.hidden || (music && !music.paused)) return;
   if (!music) {
     music=new Audio("./assets/first-snow.mp3");
     music.loop=true;
-    music.volume=.7;
+    music.volume=.5;
     music.addEventListener("loadedmetadata",()=>{
       try {
         const position=Number(sessionStorage.getItem("frost-position"));
@@ -84,8 +87,14 @@ async function playMusic() {
     },{once:true});
   }
   const attempt=++playAttempt;
-  try { await music.play(); }
-  catch {}
+  try {
+    const playback=music.play();
+    updateMusicControls();
+    await playback;
+    if (attempt===playAttempt) musicNeedsGesture=false;
+  } catch (error) {
+    if (attempt===playAttempt) musicNeedsGesture=error?.name==="NotAllowedError";
+  }
   if (attempt===playAttempt) {
     musicOn=!music.paused;
     updateMusicControls();
@@ -100,10 +109,13 @@ function pauseMusic() {
 }
 
 function toggleMusic() {
-  musicEnabled=!musicOn;
+  musicEnabled=!music || music.paused;
   try { localStorage.setItem("frost-music",musicEnabled?"on":"off"); } catch {}
   if (musicEnabled) void playMusic();
-  else pauseMusic();
+  else {
+    musicNeedsGesture=false;
+    pauseMusic();
+  }
 }
 
 function setVisibility() {
@@ -120,12 +132,11 @@ window.addEventListener("pagehide",()=>{
   }
 });
 window.addEventListener("pageshow",()=>{ if (music?.paused) void playMusic(); });
-document.addEventListener("click",event=>{
-  if (!event.target.closest("[data-music]") && !musicOn) void playMusic();
-});
-document.addEventListener("keydown",event=>{
-  if (!event.repeat && !event.target.closest("[data-music]") && !musicOn) void playMusic();
-});
+function resumeMusicOnInteraction(event) {
+  if (event.isTrusted && !event.repeat && !event.target.closest?.("[data-music]")) void playMusic();
+}
+document.addEventListener("click",resumeMusicOnInteraction,true);
+document.addEventListener("keydown",resumeMusicOnInteraction,true);
 
 function tapSanta(control) {
   if (root.dataset.motion==="off") return;

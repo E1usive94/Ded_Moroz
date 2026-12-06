@@ -708,6 +708,31 @@ progress { width:100%; accent-color:#287350; }
 .frost-tour li::marker {color:#863549;font-weight:700}
 .frost-tour .actions {align-items:center;margin-top:1rem}.frost-tour .actions .button {margin-top:0}
 
+.install-guide {
+  display:grid;
+  gap:.35rem;
+  margin:1rem 0;
+  padding:.9rem 1rem;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--white);
+}
+.install-guide dt { font-weight:800; }
+.install-guide dd { margin:0; line-height:1.55; }
+.install-guide dd + dt { margin-top:.5rem; }
+.install-guide-note { margin:0 0 .85rem; }
+
+.music-control::before { content:"♫"; margin-inline-end:.28rem; }
+.music-control[data-music-prompt],
+.residence-landing .hero-music[data-music-prompt] {
+  background:#ffe0a2;
+  color:#45202b;
+  border:1px solid #e8c597;
+  border-radius:24px;
+  padding-inline:.72rem;
+  text-decoration:none;
+}
+
 .fairy-lights .lamp-0 { left:55.06%; top:19%; }
 .fairy-lights .lamp-1 { left:33.72%; top:56%; }
 .fairy-lights .lamp-2 { left:50.68%; top:25%; }
