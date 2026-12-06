@@ -151,3 +151,19 @@ movement.addEventListener?.("change",preference);
 preference();
 setVisibility();
 setInterval(updateResidence,1000);
+
+const vpnDialog = document.querySelector("#vpn-registration");
+if (vpnDialog) {
+  let registrationUrl;
+  for (const link of document.querySelectorAll("[data-vpn-registration]")) {
+    link.addEventListener("click",event=>{
+      event.preventDefault();
+      registrationUrl=link.href;
+      vpnDialog.returnValue="";
+      vpnDialog.showModal();
+    });
+  }
+  vpnDialog.addEventListener("close",()=>{
+    if (vpnDialog.returnValue==="yes") window.location.assign(registrationUrl);
+  });
+}

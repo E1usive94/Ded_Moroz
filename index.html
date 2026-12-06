@@ -11,12 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Южный Мороз">
   <meta property="og:description" content="Юг объединяет. Новый год сближает! Новогодний обмен подарками для членов Профсоюза образования Москвы.">
-  <title>Южный Мороз · Фокус-группа</title>
+  <title>Южный Мороз · Обмен подарками</title>
   <link rel="icon" href="./assets/icon-192.png">
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 
-  <link rel="stylesheet" href="./assets/landing.css?v=0b456c7c38fd">
-  <script defer src="./assets/residence.js?v=1d5b92b6f329"></script>
+  <link rel="stylesheet" href="./assets/landing.css?v=c4e8eacaa3f0">
+  <script defer src="./assets/residence.js?v=9758b43992de"></script>
 </head>
 <body class="residence-landing">
   <a class="skip" href="#main">К содержанию</a>
@@ -27,7 +27,7 @@
         <span><strong>Южный Мороз</strong><small>СМП ЮАО · Москва</small></span>
       </a>
       <nav aria-label="По странице">
-        <a href="#calendar">Календарь</a><a href="#rules">Правила</a>
+        <a href="#guide">Инструкция</a><a href="#calendar">Календарь</a><a href="#rules">Правила</a>
       </nav>
     </div>
   </header>
@@ -35,7 +35,7 @@
     <section class="hero" aria-labelledby="title">
       <div class="hero-garland" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="hero-date">Фокус-группа · 2026–2027</p>
+        <p class="hero-date">Новогодний обмен · 2026–2027</p>
         <h1 id="title">Южный<br><em>Мороз</em></h1>
         <p class="slogan">Юг объединяет. <br>Новый год сближает!</p>
       </div>
@@ -49,10 +49,10 @@
         </button>
       </div>
       <div class="hero-info">
-        <p>Учебная площадка новогоднего обмена. Для участия в тесте покупать подарок и вводить реальные данные не нужно.</p>
+        <p>Новогодний обмен подарками для членов Профсоюза образования Москвы. Подготовь подарок для коллеги и получи свой сюрприз от тайного дарителя.</p>
         <p id="access-note"><strong>Для доступа к приложению нужен VPN.</strong> Включи его перед регистрацией или входом.</p>
         <div class="actions" aria-describedby="access-note">
-          <a class="button primary" href="https://yuzhny-moroz-focus.thinhotel.chatgpt.site/app?start=register">Зарегистрироваться</a>
+          <a class="button primary" data-vpn-registration aria-haspopup="dialog" href="https://yuzhny-moroz-focus.thinhotel.chatgpt.site/app?start=register">Зарегистрироваться</a>
           <a class="button secondary" href="https://yuzhny-moroz-focus.thinhotel.chatgpt.site/app?start=login">Войти</a>
         </div>
         <div class="countdown-block">
@@ -63,33 +63,60 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="how">
-      <h2 id="how">Как проходит обмен</h2>
-      <ol class="steps">
-        <li><span aria-hidden="true">✉</span><strong>Расскажи о себе</strong><p>При регистрации укажи пожелания к подарку и удобный пункт выдачи.</p></li>
-        <li><span aria-hidden="true">✴</span><strong>Получи тайную миссию</strong><p>Жеребьёвка подскажет, для кого ты готовишь сюрприз.</p></li>
-        <li><span aria-hidden="true">🎁</span><strong>Обменяйся подарками</strong><p>В тесте отметь этапы отправки и используй учебный снимок кода выдачи.</p></li>
+    <section class="section" aria-labelledby="about-title">
+      <h2 id="about-title">Об обмене</h2>
+      <p>«Южный Мороз» — добровольный новогодний обмен подарками для членов Профсоюза образования Москвы из всех округов. Организатор — Совет молодых педагогов Южного административного округа Москвы.</p>
+      <p>Каждый участник дарит один подарок и получает один. Жеребьёвка назначит тебе получателя, а имя твоего дарителя останется в тайне. Рекомендуемая стоимость подарка — до 1 000 ₽. Отправка и получение проходят через пункты выдачи Ozon или Wildberries.</p>
+    </section>
+
+    <section class="section" id="guide" aria-labelledby="how">
+      <h2 id="how">Как участвовать</h2>
+      <ol class="guide-steps">
+        <li>
+          <h3>Создай аккаунт и заполни анкету</h3>
+          <p>Включи VPN и нажми «Зарегистрироваться». Придумай логин или используй email, затем задай пароль от 8 символов. В «Моём профиле» укажи школу, округ, пожелания к подарку и удобный пункт выдачи. Выбери Ozon или Wildberries и скопируй точный адрес ПВЗ из маркетплейса. Сохрани анкету и проверь, что она отмечена как готовая.</p>
+        </li>
+        <li>
+          <h3>Дождись жеребьёвки</h3>
+          <p>В назначенный день организатор проведёт жеребьёвку для участников с полными анкетами. Открой «Мою миссию», разверни свиток и посмотри пожелания получателя и его ПВЗ. Если назначения ещё нет, проверь анкету и следи за сообщениями в чате с Дедом Морозом.</p>
+        </li>
+        <li>
+          <h3>Закажи подарок и передай код</h3>
+          <p>Перед оплатой проверь, что товар можно выдать получателю по коду. Закажи подарок на маркетплейсе и в ПВЗ из карточки получателя. Отмечай выбор, заказ и отправку в «Моей миссии». Когда подарок будет ждать в ПВЗ, прикрепи снимок кода через кнопку «Передать фото кода» и укажи срок его действия по московскому времени. Обрежь снимок до кода, чтобы не передать лишние данные заказа.</p>
+        </li>
+        <li>
+          <h3>Забери свой подарок</h3>
+          <p>В разделе «Мой подарок» проверь адрес ПВЗ и срок действия кода. Открой фото кода и покажи его в пункте выдачи. Если срок истёк, запроси новый код. Если код отклонили, нажми «Код не работает». При отмене заказа или другой проблеме с доставкой выбери «Проблема с подарком».</p>
+        </li>
+        <li>
+          <h3>Подтверди получение и поблагодари</h3>
+          <p>Когда подарок будет у тебя, нажми «Подтвердить получение». Можешь поблагодарить дарителя личным сообщением или повесить открытку с фото на общую ёлку. Если хочешь узнать имя дарителя, отправь запрос через приложение. Имя откроется с его согласия.</p>
+        </li>
       </ol>
+      <p class="guide-help"><strong>Нужна помощь?</strong> Напиши в чат с Южным Дедом Морозом. Если не успеваешь отправить подарок или меняется пункт выдачи, свяжись с организатором, как только об этом узнаешь.</p>
     </section>
 
     <section class="section registration" id="registration" aria-labelledby="registration-title">
       <div>
         <h2 id="registration-title">Присоединиться к чуду</h2>
-        <p>Если организатор открыл набор, создай учебный аккаунт, заполни анкету и дождись жеребьёвки от организатора. Для теста используй вымышленные данные.</p>
+        <p>Регистрация открывается 7 декабря. После 24 декабря напиши на <a href="mailto:d.agafonov@cpm.moscow">d.agafonov@cpm.moscow</a>, укажи школу и желаемый логин и дождись ответа организатора с кодом регистрации.</p>
       </div>
-      <a class="button postal-cta" aria-describedby="access-note" href="https://yuzhny-moroz-focus.thinhotel.chatgpt.site/app?start=register">Зарегистрироваться</a>
+      <a class="button postal-cta" aria-describedby="access-note" data-vpn-registration aria-haspopup="dialog" href="https://yuzhny-moroz-focus.thinhotel.chatgpt.site/app?start=register">Зарегистрироваться</a>
     </section>
 
     <section class="section" id="calendar" aria-labelledby="calendar-title">
-      <div class="section-heading"><h2 id="calendar-title">Календарь мероприятия</h2><p>План основного обмена по Москве. Дату учебной жеребьёвки организатор объявляет в личном кабинете.</p></div>
+      <div class="section-heading"><h2 id="calendar-title">Календарь мероприятия</h2><p>Все даты указаны по московскому времени. Время ближайшей жеребьёвки организатор объявит в приложении.</p></div>
       <ol class="calendar">
-        <li><time datetime="2026-12-04">4 декабря</time><span>Планируемое открытие регистрации</span></li>
-        <li><time datetime="2026-12-11">11 декабря</time><span>Первая волна жеребьёвки</span></li>
-        <li><time datetime="2026-12-18">18 декабря</time><span>Вторая волна жеребьёвки</span></li>
-        <li><time datetime="2026-12-25">25 декабря</time><span>Завершение регистрации и финальная жеребьёвка</span></li>
+        <li><time datetime="2026-12-07">7 декабря</time><span>Открытие регистрации</span></li>
+        <li><time datetime="2026-12-10">10 декабря</time><span>Жеребьёвка</span></li>
+        <li><time datetime="2026-12-14">14 декабря</time><span>Жеребьёвка</span></li>
+        <li><time datetime="2026-12-17">17 декабря</time><span>Жеребьёвка</span></li>
+        <li><time datetime="2026-12-21">21 декабря</time><span>Жеребьёвка</span></li>
+        <li><time datetime="2026-12-24">24 декабря</time><span>Финальная жеребьёвка</span></li>
+        <li><time datetime="2026-12-25">25 декабря</time><span>Поздняя регистрация по письму на <a href="mailto:d.agafonov@cpm.moscow">d.agafonov@cpm.moscow</a></span></li>
         <li><time datetime="2026-12-31">31 декабря</time><span>Рекомендуемый срок отправки подарков</span></li>
-        <li><span class="date">1–10 января</span><span>Получение подарков, благодарности и добровольное раскрытие дарителя</span></li>
-        <li><time datetime="2027-01-10">10 января</time><span>Завершение мероприятия</span></li>
+        <li><time datetime="2027-01-01">1 января</time><span>Начало периода получения подарков и благодарностей</span></li>
+        <li><time datetime="2027-01-10">10 января</time><span>Завершение обмена</span></li>
       </ol>
     </section>
 
@@ -98,7 +125,7 @@
       <div class="rules">
         <details open>
           <summary>Кто может участвовать</summary>
-          <p>Участие добровольное и открыто для членов Профсоюза образования Москвы независимо от округа. Каждый участник дарит и получает один подарок. Фокус-группа проходит этот сценарий на учебных данных.</p>
+          <p>Участие добровольное и открыто для членов Профсоюза образования Москвы независимо от округа. Каждый участник дарит и получает один подарок.</p>
         </details>
         <details>
           <summary>Как выбрать и отправить подарок</summary>
@@ -121,5 +148,14 @@
       <button class="effects-switch" type="button" data-effects>Выключить эффекты</button>
     </div>
   </footer>
+  <dialog class="vpn-dialog" id="vpn-registration" aria-labelledby="vpn-title" aria-describedby="vpn-note vpn-question">
+    <h2 id="vpn-title">Внимание!</h2>
+    <p id="vpn-note">Из-за технической особенности сервиса Дедушки Мороза для регистрации нужен VPN.</p>
+    <p id="vpn-question"><strong>Он уже включён?</strong></p>
+    <form method="dialog" class="actions">
+      <button class="button primary" type="submit" value="yes">Да</button>
+      <button class="button dark" type="submit" value="no" autofocus>Нет</button>
+    </form>
+  </dialog>
 </body>
 </html>

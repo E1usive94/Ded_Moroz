@@ -124,6 +124,35 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.38rem); font-weight: 800; letter-spacing: -
   .registration { align-items: center; }
 }
 
+.guide-steps {
+  display: grid;
+  gap: 1rem;
+  padding-inline-start: 2rem;
+  margin-block: 1.25rem;
+}
+.guide-steps li { padding-inline-start: .45rem; }
+.guide-steps li::marker { color: #daaa60; font-weight: 700; }
+.guide-steps h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.guide-steps p { margin: 0; max-width: 75ch; }
+.guide-help { margin-top: 1.5rem; }
+.top-inner nav { flex-wrap: wrap; }
+.calendar a, .registration a:not(.button) { overflow-wrap: anywhere; }
+
+.vpn-dialog {
+  width: min(100% - 2rem, 27rem);
+  margin: auto;
+  padding: clamp(1.2rem, 5vw, 2rem);
+  border: 1px solid #d5b987;
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 1rem 3rem #14100e55;
+}
+.vpn-dialog::backdrop { background: #15241d9c; }
+.vpn-dialog h2 { margin-bottom: .65rem; }
+.vpn-dialog p + p { margin-top: .5rem; }
+.vpn-dialog button { min-width: 6rem; font: inherit; font-weight: 800; cursor: pointer; }
+
 :root {
   --pine-night:#092b26;
   --pine-light:#1c5f47;
